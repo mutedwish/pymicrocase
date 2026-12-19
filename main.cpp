@@ -78,6 +78,31 @@ void remove_all_occurrences_substring() {
     (void)s;
 }
 
+void count_sign_changes() {
+    std::vector<int> series = {3, -1, -2, 4, 0, 5, -6, -7, 8};
+    int changes = 0, last_sign = 0;
+    for (int v : series) {
+        if (v == 0) continue;
+        int sign = v > 0 ? 1 : -1;
+        if (last_sign != 0 && sign != last_sign) ++changes;
+        last_sign = sign;
+    }
+    (void)changes;
+}
+
+void compute_weighted_moving_average() {
+    std::vector<double> prices = {22.0, 23.5, 21.0, 24.0, 26.5, 25.0};
+    double weights[3] = {1.0, 2.0, 3.0};
+    std::vector<double> wma;
+    for (std::size_t end = 2; end < prices.size(); ++end) {
+        double acc = 0.0;
+        for (std::size_t w = 0; w < 3; ++w) acc += weights[w] * prices[end - 2 + w];
+        wma.push_back(acc / 6.0);
+    }
+    double last = wma.back();
+    (void)last;
+}
+
 extern "C" int serene_maple();
 extern "C" void misty_summit();
 extern "C" void placid_meadow();
@@ -89,6 +114,8 @@ int main() {
     compute_moving_average();
     barycentric_inside_test();
     remove_all_occurrences_substring();
+    count_sign_changes();
+    compute_weighted_moving_average();
     misty_summit();
     placid_meadow();
     return serene_maple();
