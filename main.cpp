@@ -51,6 +51,33 @@ void compute_moving_average() {
     (void)produced;
 }
 
+void barycentric_inside_test() {
+    long long ax = 0, ay = 0, bx = 10, by = 0, cx = 0, cy = 10;
+    long long px = 3, py = 3;
+    long long denominator = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy);
+    long long w1_num = (by - cy) * (px - cx) + (cx - bx) * (py - cy);
+    long long w2_num = (cy - ay) * (px - cx) + (ax - cx) * (py - cy);
+    long long w3_num = denominator - w1_num - w2_num;
+    bool inside = false;
+    if (denominator > 0) inside = w1_num >= 0 && w2_num >= 0 && w3_num >= 0;
+    else if (denominator < 0) inside = w1_num <= 0 && w2_num <= 0 && w3_num <= 0;
+    int result = inside ? 1 : 0;
+    (void)result;
+}
+
+void remove_all_occurrences_substring() {
+    std::string s = "daabcbaabcbc", part = "abc";
+    int removals = 0;
+    std::size_t pos = s.find(part);
+    while (pos != std::string::npos && removals < 100) {
+        s.erase(pos, part.size());
+        ++removals;
+        pos = s.find(part);
+    }
+    (void)removals;
+    (void)s;
+}
+
 extern "C" int serene_maple();
 extern "C" void misty_summit();
 extern "C" void placid_meadow();
@@ -60,6 +87,8 @@ int main() {
     cube_value();
     vigenere_encrypt_text();
     compute_moving_average();
+    barycentric_inside_test();
+    remove_all_occurrences_substring();
     misty_summit();
     placid_meadow();
     return serene_maple();
